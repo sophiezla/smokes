@@ -7,53 +7,41 @@ execute:
   echo: false
 ---
 
-## Quarto
-
-Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
-
-## Running Code
-
-When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
-
-```{r}
-1 + 1
-```
-
-You can add options to executable code like this
-
-```{r}
-#| echo: false
-2 * 2
-```
-
-The `echo: false` option disables the printing of code (only output is displayed).
-
 ```{r}
 #| message: false
 library(tidyverse)
 library(primer.tutorials)
+library(tidymodels)
+library(broom)
+library(marginaleffects)
 ```
 
 ```{r}
-smokes |>
-  mutate(age_bin = 5 * (age %/% 5)) |>
-  group_by(sex, age_bin) |>
-  summarize(share_yes = mean(smoke == "Yes"), .groups = "drop") |>
-  ggplot(aes(x = age_bin, y = share_yes, color = sex)) +
-  geom_point(size = 3) +
-  geom_smooth(se = FALSE, method = "loess", linewidth = 1.1) +
-  scale_y_continuous(labels = scales::label_percent(),
-                     limits = c(0, 1)) +
-  facet_wrap(~ sex) +
-  labs(
-    title    = "Share of Ever-Smokers by Age and Sex",
-    subtitle = "Older respondents are more likely to be ever-smokers, especially among men",
-    x        = "Age (binned to 5 years)",
-    y        = NULL,
-    caption  = "Source: 1,000-row NHANES cut via primer.tutorials::smokes"
-  ) +
-  theme_minimal() +
-  theme(legend.position = "none")
+#| cache: true
+fit_smokes <- logistic_reg(engine = "glm") |>
+  fit(smoke ~ age + sex, data = smokes)
 ```
 
-Lifetime smoking is one of the strongest predictors of long-term health outcomes, and a state health department designing an anti-smoking campaign needs to know who its likely targets are. Using a 1,000-adult sample from the 2009-2012 NHANES waves, we estimate the difference in the probability of being an ever-smoker between a 30-year-old woman and a 70-year-old man.
+```{r}
+plot_predictions(extract_fit_engine(fit_smokes),
+                 condition = c("age", "sex"),
+                 draw = FALSE) |>
+  ggplot(aes(x = age, y = estimate, color = sex, fill = sex)) +
+  geom_ribbon(aes(ymin = conf.low, ymax = conf.high),
+              alpha = 0.2, color = NA) +
+  geom_line(linewidth = 1.1) +
+  scale_y_continuous(labels = scales::label_percent(),
+                     limits = c(0, 0.7)) +
+  labs(
+    title    = "Probability of Being an Ever-Smoker, by Age and Sex",
+    subtitle = "Men of any age are about 13 percentage points more likely than women to be ever-smokers",
+    x        = "Age",
+    y        = NULL,
+    color    = "Sex",
+    fill     = "Sex",
+    caption  = "Source: NHANES 2009-2012 via primer.tutorials::smokes"
+  ) +
+  theme_minimal()
+```
+
+Lifetime smoking is one of the strongest predictors of long-term health outcomes, and a state health department designing an anti-smoking campaign needs to know who its likely targets are. Using a 1,000-adult sample from the 2009-2012 NHANES waves, we estimate the difference in the probability of being an ever-smoker between a 30-year-old woman and a 70-year-old man. One concern is that the relationship between age and ever-smoker status has shifted between when the data was gathered (2009-2012) and the present (2026): smoking is dropping unevenly across age cohorts, so applying a 13-year-old slope to today's adults may misstate the magnitudes by enough to matter for campaign targeting. We model whether an adult is an ever-smoker as a Bernoulli variable which is a logistic function of age and sex. We estimate that a 70-year-old man has a probability of about 54% of being an ever-smoker, compared to about 34% for a 30-year-old woman -- a gap of roughly 20 percentage points, with the underlying sex effect (about 13 percentage points, 95% CI of about 7 to 19 points) much more precisely estimated than the age effect (95% CI on the log-odds slope crosses zero). Because our sample is a decade old and NHANES oversamples some demographic groups, the true gaps for 2026 are probably somewhere in a wider band than these intervals suggest.

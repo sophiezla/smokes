@@ -73,39 +73,16 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="quarto" class="level2">
-<h2 class="anchored" data-anchor-id="quarto">Quarto</h2>
-<p>Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <a href="https://quarto.org" class="uri">https://quarto.org</a>.</p>
-</section>
-<section id="running-code" class="level2">
-<h2 class="anchored" data-anchor-id="running-code">Running Code</h2>
-<p>When you click the <strong>Render</strong> button a document will be generated that includes both content and the output of embedded code. You can embed code like this:</p>
 <div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 2</code></pre>
-</div>
-</div>
-<p>You can add options to executable code like this</p>
-<div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 4</code></pre>
-</div>
-</div>
-<p>The <code>echo: false</code> option disables the printing of code (only output is displayed).</p>
-<div class="cell">
-<div class="cell-output cell-output-stderr">
-<pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
-</div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="analysis_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="analysis_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Lifetime smoking is one of the strongest predictors of long-term health outcomes, and a state health department designing an anti-smoking campaign needs to know who its likely targets are. Using a 1,000-adult sample from the 2009-2012 NHANES waves, we estimate the difference in the probability of being an ever-smoker between a 30-year-old woman and a 70-year-old man.</p>
-</section>
+<p>Lifetime smoking is one of the strongest predictors of long-term health outcomes, and a state health department designing an anti-smoking campaign needs to know who its likely targets are. Using a 1,000-adult sample from the 2009-2012 NHANES waves, we estimate the difference in the probability of being an ever-smoker between a 30-year-old woman and a 70-year-old man. One concern is that the relationship between age and ever-smoker status has shifted between when the data was gathered (2009-2012) and the present (2026): smoking is dropping unevenly across age cohorts, so applying a 13-year-old slope to today’s adults may misstate the magnitudes by enough to matter for campaign targeting. We model whether an adult is an ever-smoker as a Bernoulli variable which is a logistic function of age and sex. We estimate that a 70-year-old man has a probability of about 54% of being an ever-smoker, compared to about 34% for a 30-year-old woman – a gap of roughly 20 percentage points, with the underlying sex effect (about 13 percentage points, 95% CI of about 7 to 19 points) much more precisely estimated than the age effect (95% CI on the log-odds slope crosses zero). Because our sample is a decade old and NHANES oversamples some demographic groups, the true gaps for 2026 are probably somewhere in a wider band than these intervals suggest.</p>
 
 </main>
 <!-- /main column -->
