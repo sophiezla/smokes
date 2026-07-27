@@ -1,0 +1,59 @@
+---
+title: "Smokes"
+author: "Sophie Zhu"
+format: html
+editor: visual
+execute:
+  echo: false
+---
+
+## Quarto
+
+Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+
+## Running Code
+
+When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+```{r}
+1 + 1
+```
+
+You can add options to executable code like this
+
+```{r}
+#| echo: false
+2 * 2
+```
+
+The `echo: false` option disables the printing of code (only output is displayed).
+
+```{r}
+#| message: false
+library(tidyverse)
+library(primer.tutorials)
+```
+
+```{r}
+smokes |>
+  mutate(age_bin = 5 * (age %/% 5)) |>
+  group_by(sex, age_bin) |>
+  summarize(share_yes = mean(smoke == "Yes"), .groups = "drop") |>
+  ggplot(aes(x = age_bin, y = share_yes, color = sex)) +
+  geom_point(size = 3) +
+  geom_smooth(se = FALSE, method = "loess", linewidth = 1.1) +
+  scale_y_continuous(labels = scales::label_percent(),
+                     limits = c(0, 1)) +
+  facet_wrap(~ sex) +
+  labs(
+    title    = "Share of Ever-Smokers by Age and Sex",
+    subtitle = "Older respondents are more likely to be ever-smokers, especially among men",
+    x        = "Age (binned to 5 years)",
+    y        = NULL,
+    caption  = "Source: 1,000-row NHANES cut via primer.tutorials::smokes"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+Lifetime smoking is one of the strongest predictors of long-term health outcomes, and a state health department designing an anti-smoking campaign needs to know who its likely targets are. Using a 1,000-adult sample from the 2009-2012 NHANES waves, we estimate the difference in the probability of being an ever-smoker between a 30-year-old woman and a 70-year-old man.
